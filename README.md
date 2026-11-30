@@ -4,7 +4,7 @@ Clickable prototype of a platform where university students find scholarships,
 exchange programs, internships and study abroad programs, with requirements,
 documents and deadlines in one place.
 
-All programs shown in the prototype are fictional examples.
+The catalog uses a static snapshot of ten real programs checked on 30 November 2026. Each program page links to the organizer for current deadlines and application instructions. The deadline filter includes programs with a specific date.
 
 ## User flow
 
@@ -17,9 +17,9 @@ Home → Onboarding / Profile → Consent / Privacy → Dashboard → Recommenda
 | 1 | Home page | `index.html` | Part 1 |
 | 2 | Onboarding / Profile | `onboarding.html` | Part 1 |
 | 3 | Consent / Privacy | `consent.html` | Part 1 |
-| 4 | Opportunities dashboard | `dashboard.html` (placeholder for now) | Part 2 |
-| 5 | Personalized recommendations | — | Part 2 |
-| 6 | Opportunity details | — | Part 2 |
+| 4 | Opportunities dashboard | `dashboard.html` | Part 2 |
+| 5 | Personalized recommendations | `recommendations.html` | Part 2 |
+| 6 | Opportunity details | `opportunity.html` | Part 2 |
 
 ## Ethical design decisions (screens 1–3)
 
@@ -44,7 +44,8 @@ Home → Onboarding / Profile → Consent / Privacy → Dashboard → Recommenda
 
 ## How to run
 
-No build step. Open `index.html` in a browser, or use GitHub Pages
+No build step. Run `python -m http.server 8000 --bind 127.0.0.1` in this folder
+and open <http://127.0.0.1:8000/>. You can also use GitHub Pages
 (Settings → Pages → Deploy from branch → `main`, folder `/root`).
 
 ## Structure
@@ -53,35 +54,37 @@ No build step. Open `index.html` in a browser, or use GitHub Pages
 index.html          Screen 1: Home page
 onboarding.html     Screen 2: Onboarding / Profile
 consent.html        Screen 3: Consent / Privacy
-dashboard.html      Screen 4: placeholder, to be replaced
+dashboard.html      Screen 4: Opportunities dashboard
+recommendations.html Screen 5: Personalized recommendations
+opportunity.html    Screen 6: Opportunity details
 css/style.css       Shared styles (colors, fonts, buttons, forms)
 js/store.js         Profile and consent storage, shared by all screens
 js/onboarding.js    Logic for screen 2
 js/consent.js       Logic for screen 3
+js/opportunities.js Program data and official links for screens 4–6
+js/dashboard.js     Catalog filters
+js/recommendations.js Profile matching and explanations
+js/opportunity.js   Program details and organizer link
 ```
 
-## For screens 4–6
+## Catalog sources
 
-Include the shared files on every new page:
+Discovery sources include [Youth.kz](https://youth.kz/internships),
+[European Youth Portal](https://youth.europa.eu/go-abroad/traineeships_en),
+[Open Opportunities](https://openopportunities.org/opportunity-type/exchange-programs/),
+[the U.S. Department of State exchange directory](https://exchanges.state.gov/non-us/program/global-undergraduate-exchange-program-global-ugrad/index.html),
+and the public Telegram channel [Izumkiin](https://t.me/izumkiin).
+The catalog uses official organizer pages for application details and deadlines.
 
-```html
-<link rel="stylesheet" href="css/style.css">
-<script src="js/store.js"></script>
-```
+## Demo walkthrough
 
-Then read the user's choice and profile:
+From the home page, choose Find opportunities and try Kazakh-British Technical
+University, Computer Science, GPA 2.8, English B1, and IT and data. Enable
+personalization and open Personalized recommendations. The catalog compares
+the profile with the published GPA and English benchmarks where available.
+Open a program to check the full requirements and follow the official link.
 
-```js
-const consent = SOH.getConsent();   // { personalization: true/false, remember: true/false, updatedAt }
-const profile = SOH.getProfile();   // null if personalization is off
-// profile = { university, major, gpa, english, interests: [] }
-
-if (profile) {
-  // show "Recommended for you" and which requirements the student meets
-} else {
-  // show all programs without personalization
-}
-```
+You can also browse the full catalog without sharing a profile.
 
 Category links on the home page open `dashboard.html?type=scholarships`
 (also `exchange`, `internships`, `study-abroad`), so the dashboard can

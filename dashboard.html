@@ -10,11 +10,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!--
-    PLACEHOLDER for screen 4 (Opportunities Dashboard).
-    Replace this file with the real dashboard. Keep the header and the
-    two <script> tags so SOH.getConsent() / SOH.getProfile() keep working.
-  -->
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="logo" href="index.html" aria-label="Student Opportunity Hub, home">
@@ -22,34 +18,76 @@
         <span class="logo__text">Student Opportunity Hub</span>
       </a>
       <nav class="nav" aria-label="Main">
-        <a href="index.html#how-it-works">How it works</a>
+        <a href="dashboard.html" aria-current="page">Opportunities</a>
         <a href="consent.html">Privacy</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <div class="placeholder">
-      <h1 class="flow__title">Opportunities dashboard</h1>
-      <p>Screen 4 goes here. It is being built as the second part of the prototype.</p>
-      <p class="status" id="state"></p>
-      <div class="actions">
-        <a class="btn btn--secondary" href="consent.html">Change privacy choices</a>
-        <a class="btn btn--secondary" href="index.html">Back to home</a>
-      </div>
+  <main id="main" class="container flow">
+    <div class="flow__head">
+      <h1 class="flow__title">Explore opportunities</h1>
+      <p class="flow__lead">Browse scholarships, exchanges, internships and study abroad programs.</p>
     </div>
+
+    <div class="catalog-links">
+      <a href="recommendations.html">Personalized recommendations</a>
+      <p class="small" id="personalization-status"></p>
+    </div>
+
+    <form class="catalog-filters" id="filters" aria-label="Filter opportunities">
+      <label class="field" for="type">
+        <span class="field__label">Program type</span>
+        <select class="select" id="type" name="type">
+          <option value="">All program types</option>
+        </select>
+      </label>
+      <label class="field" for="country">
+        <span class="field__label">Country</span>
+        <select class="select" id="country" name="country">
+          <option value="">All countries</option>
+        </select>
+      </label>
+      <div class="field deadline-field">
+        <label class="field__label" for="deadline">Deadline on or before</label>
+        <div class="deadline-control">
+          <input class="input" type="date" id="deadline" name="deadline">
+          <button class="calendar-toggle" id="calendar-toggle" type="button" aria-label="Choose a deadline"
+                  aria-expanded="false" aria-controls="deadline-calendar">
+            <span class="calendar-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+        <section class="deadline-calendar" id="deadline-calendar" aria-label="Choose a deadline" hidden>
+          <div class="calendar-toolbar">
+            <button type="button" id="calendar-prev" aria-label="Previous month">‹</button>
+            <p id="calendar-month" aria-live="polite"></p>
+            <button type="button" id="calendar-next" aria-label="Next month">›</button>
+          </div>
+          <div class="calendar-week" aria-hidden="true">
+            <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+          </div>
+          <div class="calendar-days" id="calendar-days"></div>
+          <div class="calendar-footer">
+            <button type="button" id="calendar-clear">Clear date</button>
+          </div>
+        </section>
+      </div>
+      <button type="reset" class="btn btn--secondary">Clear filters</button>
+    </form>
+
+    <p class="catalog-count small" id="result-count" role="status"></p>
+    <ul class="opportunity-list" id="opportunity-list"></ul>
   </main>
 
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>Student Opportunity Hub</span>
+    </div>
+  </footer>
+
   <script src="js/store.js"></script>
-  <script>
-    const consent = SOH.getConsent();
-    const profile = SOH.getProfile();
-    const type = new URLSearchParams(location.search).get("type");
-    let text = consent.personalization
-      ? "Recommendations are on." + (profile && profile.major ? " Major: " + profile.major + "." : "")
-      : "Recommendations are off. All programs are shown without a profile.";
-    if (type) text += " Filter from home page: " + type + ".";
-    document.getElementById("state").textContent = text;
-  </script>
+  <script src="js/opportunities.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/deadline-calendar.js"></script>
 </body>
 </html>

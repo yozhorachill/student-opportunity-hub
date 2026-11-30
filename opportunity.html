@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opportunity details – Student Opportunity Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="Student Opportunity Hub, home">
+        <span class="logo__mark" aria-hidden="true">SOH</span>
+        <span class="logo__text">Student Opportunity Hub</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="dashboard.html">Opportunities</a>
+        <a href="consent.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container flow">
+    <a class="catalog-back" id="back-link" href="dashboard.html">← All opportunities</a>
+    <div class="flow__head">
+      <p class="opportunity-meta" id="opportunity-meta"></p>
+      <h1 class="flow__title" id="opportunity-title">Opportunity details</h1>
+      <p class="flow__lead" id="opportunity-description"></p>
+    </div>
+
+    <div class="detail-layout" id="opportunity-details" hidden>
+      <div class="panel detail-content">
+        <section aria-labelledby="requirements-title">
+          <h2 id="requirements-title">Eligibility requirements</h2>
+          <ul id="requirements"></ul>
+        </section>
+        <section aria-labelledby="documents-title">
+          <h2 id="documents-title">Required documents</h2>
+          <ul id="documents"></ul>
+        </section>
+      </div>
+      <aside class="note application" aria-labelledby="application-title">
+        <h2 id="application-title">Application deadline</h2>
+        <p id="application-deadline"></p>
+        <p class="small" id="application-deadline-note" hidden></p>
+        <a class="btn btn--primary" id="program-website" target="_blank" rel="noopener noreferrer">Visit program website</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>Student Opportunity Hub</span>
+    </div>
+  </footer>
+
+  <script src="js/opportunities.js"></script>
+  <script src="js/opportunity.js"></script>
+</body>
+</html>

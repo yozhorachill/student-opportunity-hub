@@ -9,6 +9,7 @@ const personalization = document.getElementById("personalization");
 const remember = document.getElementById("remember");
 const personalizationDesc = document.getElementById("personalization-desc");
 const statusBox = document.getElementById("status");
+const saveButton = document.getElementById("save-choices");
 const declineButton = document.getElementById("decline");
 const deleteWrap = document.getElementById("delete-wrap");
 const deleteButton = document.getElementById("delete");
@@ -54,6 +55,7 @@ function renderSummary() {
 function updateToggles() {
   const hasProfile = !SOH.isEmptyProfile(profile);
 
+  saveButton.disabled = !hasProfile;
   personalization.disabled = !hasProfile;
   if (!hasProfile) {
     personalization.checked = false;

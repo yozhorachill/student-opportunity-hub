@@ -174,9 +174,16 @@ p {
   color: #fff;
 }
 
-.btn--primary:hover {
+.btn--primary:hover:not(:disabled) {
   background: var(--stamp-dark);
   border-color: var(--stamp-dark);
+}
+
+.btn--primary:disabled {
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: not-allowed;
 }
 
 .btn--secondary {
@@ -542,6 +549,25 @@ p {
   font: inherit;
 }
 
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%2316213e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+}
+
+@media (forced-colors: active) {
+  .select {
+    appearance: auto;
+    padding-right: 0.85rem;
+    background-image: none;
+  }
+}
+
 .input:focus,
 .select:focus {
   border-color: var(--stamp);
@@ -777,17 +803,333 @@ legend {
   font-size: 0.9rem;
 }
 
-/* ---------- Placeholder (screen 4 stub) ---------- */
+/* ---------- Opportunities ---------- */
 
-.placeholder {
-  margin: 3rem 0;
-  padding: 2.5rem;
-  border: 2px dashed var(--control);
-  border-radius: var(--radius-lg);
-  display: grid;
-  gap: 1rem;
-  max-width: 44rem;
+.catalog-back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-weight: 700;
 }
+
+.catalog-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.catalog-links a {
+  font-weight: 700;
+}
+
+.catalog-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.catalog-filters .input {
+  min-width: 0;
+}
+
+.catalog-filters .btn {
+  min-height: 48px;
+  padding-inline: 1rem;
+}
+
+.deadline-field {
+  position: relative;
+}
+
+.deadline-control {
+  position: relative;
+}
+
+.deadline-control .input {
+  padding-right: 3rem;
+}
+
+.deadline-control input::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+.calendar-toggle,
+.calendar-toolbar button,
+.calendar-days button,
+.calendar-footer button {
+  border: 0;
+  background: transparent;
+  color: var(--stamp-dark);
+  font: inherit;
+  cursor: pointer;
+}
+
+.calendar-toggle {
+  position: absolute;
+  inset: 1px 1px 1px auto;
+  width: 42px;
+  display: grid;
+  place-items: center;
+  border-left: 1px solid var(--line);
+  border-radius: 0 7px 7px 0;
+}
+
+.calendar-toggle:hover,
+.calendar-toggle[aria-expanded="true"],
+.calendar-toolbar button:hover,
+.calendar-days button:hover {
+  background: var(--stamp-soft);
+}
+
+.calendar-icon {
+  position: relative;
+  width: 17px;
+  height: 16px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+}
+
+.calendar-icon::before {
+  content: "";
+  position: absolute;
+  inset: 4px 0 auto;
+  border-top: 1px solid currentColor;
+}
+
+.calendar-icon::after {
+  content: "";
+  position: absolute;
+  inset: -4px 3px auto;
+  height: 5px;
+  border-inline: 1.5px solid currentColor;
+}
+
+.deadline-calendar {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 0.45rem);
+  left: 0;
+  width: 19.5rem;
+  padding: 0.85rem;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--stamp);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: 0 8px 22px rgb(22 33 62 / 13%);
+}
+
+.calendar-toolbar {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) 2rem;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
+  text-align: center;
+}
+
+.calendar-toolbar p {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.calendar-toolbar button {
+  height: 2rem;
+  border-radius: var(--radius-sm);
+  font: 1.5rem/1 var(--font-body);
+}
+
+.calendar-week,
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  text-align: center;
+}
+
+.calendar-week {
+  margin-bottom: 0.3rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.calendar-days button {
+  min-height: 2.1rem;
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.calendar-days button[aria-pressed="true"] {
+  background: var(--stamp);
+  color: white;
+  font-weight: 700;
+}
+
+.calendar-days button:focus-visible {
+  outline-offset: -2px;
+}
+
+.calendar-days button[aria-pressed="true"]:focus-visible {
+  outline-color: white;
+}
+
+.calendar-footer {
+  margin-top: 0.6rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.calendar-footer button {
+  padding: 0.35rem 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  .deadline-calendar {
+    width: min(100%, 19.5rem);
+  }
+}
+
+.catalog-count {
+  margin: 1rem 0 0.5rem;
+}
+
+.opportunity-list,
+.requirement-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.opportunity-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 11rem;
+  gap: 1rem 2rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.opportunity-item--recommendation {
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.65fr);
+}
+
+.opportunity-item h2 {
+  margin: 0.25rem 0 0.35rem;
+  font-size: 1.35rem;
+}
+
+.opportunity-item h2 a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.opportunity-meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.flow__head .opportunity-meta {
+  margin-bottom: 0.45rem;
+}
+
+.opportunity-deadline span,
+.opportunity-deadline strong {
+  display: block;
+}
+
+.opportunity-deadline strong {
+  font-weight: 700;
+}
+
+.requirement-list {
+  align-self: start;
+  border-left: 2px solid var(--line);
+  padding-left: 1rem;
+}
+
+.requirement-list li {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.requirement-list li + li {
+  margin-top: 0.25rem;
+}
+
+.requirement-state {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.requirement-state[data-met="true"] {
+  color: var(--stamp);
+}
+
+.requirement-state[data-met="false"] {
+  color: var(--error);
+}
+
+.detail-layout:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.detail-content h2 {
+  font-size: 1.35rem;
+}
+
+.detail-content ul {
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.detail-content section + section {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+#application-deadline {
+  font: 700 1.45rem/1.2 var(--font-display);
+}
+
+.application .btn {
+  margin-top: 1rem;
+}
+
+@media (max-width: 760px) {
+  .catalog-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detail-layout:not([hidden]) {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .catalog-filters,
+  .opportunity-item {
+    grid-template-columns: 1fr;
+  }
+}
+
 
 /* ---------- Responsive ---------- */
 
