@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your profile – Student Opportunity Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="Student Opportunity Hub, home">
+        <span class="logo__mark" aria-hidden="true">SOH</span>
+        <span class="logo__text">Student Opportunity Hub</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html#how-it-works">How it works</a>
+        <a href="consent.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container flow">
+    <ol class="progress" aria-label="Setup progress">
+      <li aria-current="step">Step 1 of 2: Profile</li>
+      <li>Step 2 of 2: Privacy</li>
+    </ol>
+
+    <div class="flow__head">
+      <h1 class="flow__title">Tell us about your studies</h1>
+      <p class="flow__lead">
+        Every field is optional. Fill in only what you are comfortable sharing.
+        It helps us sort programs by what fits you.
+      </p>
+    </div>
+
+    <div class="flow__layout">
+      <form class="panel" id="profile-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label class="field__label" for="university">
+              University <span class="field__optional">optional</span>
+            </label>
+            <input class="input" id="university" name="university" list="universities"
+                   autocomplete="organization" aria-describedby="university-hint">
+            <datalist id="universities">
+              <option value="Kazakh-British Technical University">
+              <option value="Nazarbayev University">
+              <option value="Satbayev University">
+              <option value="Al-Farabi Kazakh National University">
+              <option value="Astana IT University">
+              <option value="SDU University">
+              <option value="KIMEP University">
+            </datalist>
+            <p class="field__hint" id="university-hint">Some programs only accept partner universities.</p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="major">
+              Major <span class="field__optional">optional</span>
+            </label>
+            <input class="input" id="major" name="major" placeholder="e.g. Computer Science"
+                   aria-describedby="major-hint">
+            <p class="field__hint" id="major-hint">Used to show programs for your field first.</p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="gpa">
+              GPA <span class="field__optional">optional</span>
+            </label>
+            <input class="input" id="gpa" name="gpa" inputmode="decimal" placeholder="e.g. 3.4"
+                   aria-describedby="gpa-hint gpa-error">
+            <p class="field__hint" id="gpa-hint">On a 4.0 scale. Compared with minimum GPA requirements.</p>
+            <p class="field__error" id="gpa-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="english">
+              English level <span class="field__optional">optional</span>
+            </label>
+            <select class="select" id="english" name="english" aria-describedby="english-hint">
+              <option value="">Choose a level</option>
+              <option value="A2">A2, elementary</option>
+              <option value="B1">B1, intermediate</option>
+              <option value="B2">B2, upper-intermediate</option>
+              <option value="C1">C1, advanced</option>
+              <option value="C2">C2, proficient</option>
+              <option value="Not sure">Not sure</option>
+            </select>
+            <p class="field__hint" id="english-hint">Compared with language requirements of each program.</p>
+          </div>
+
+          <fieldset class="field field--wide">
+            <legend class="field__label">
+              Interests <span class="field__optional">optional, choose any</span>
+            </legend>
+
+            <div class="chip-group">
+              <p class="chip-group__label">Program types</p>
+              <label class="chip"><input type="checkbox" name="interests" value="Scholarships"><span>Scholarships</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="Exchange"><span>Exchange</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="Internships"><span>Internships</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="Study abroad"><span>Study abroad</span></label>
+            </div>
+
+            <div class="chip-group">
+              <p class="chip-group__label">Fields</p>
+              <label class="chip"><input type="checkbox" name="interests" value="Engineering"><span>Engineering</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="IT and data"><span>IT and data</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="Energy"><span>Energy</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="Business"><span>Business</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="Natural sciences"><span>Natural sciences</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="Social sciences"><span>Social sciences</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="Arts and design"><span>Arts and design</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="form-actions actions">
+          <button class="btn btn--primary" type="submit">Continue</button>
+          <button class="btn btn--secondary" type="button" id="skip">Skip this step</button>
+        </div>
+      </form>
+
+      <aside class="note" aria-labelledby="note-title">
+        <h2 id="note-title">Nothing is saved yet</h2>
+        <p>What you enter stays on this page. On the next step you see it again and decide whether we can use it.</p>
+        <p>If you skip, you can still browse every program.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>Student Opportunity Hub, student prototype.</p>
+      <p>Programs shown are fictional examples, not real offers.</p>
+    </div>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/onboarding.js"></script>
+</body>
+</html>

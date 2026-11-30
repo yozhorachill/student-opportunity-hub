@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opportunities – Student Opportunity Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!--
+    PLACEHOLDER for screen 4 (Opportunities Dashboard).
+    Replace this file with the real dashboard. Keep the header and the
+    two <script> tags so SOH.getConsent() / SOH.getProfile() keep working.
+  -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="Student Opportunity Hub, home">
+        <span class="logo__mark" aria-hidden="true">SOH</span>
+        <span class="logo__text">Student Opportunity Hub</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html#how-it-works">How it works</a>
+        <a href="consent.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="placeholder">
+      <h1 class="flow__title">Opportunities dashboard</h1>
+      <p>Screen 4 goes here. It is being built as the second part of the prototype.</p>
+      <p class="status" id="state"></p>
+      <div class="actions">
+        <a class="btn btn--secondary" href="consent.html">Change privacy choices</a>
+        <a class="btn btn--secondary" href="index.html">Back to home</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script>
+    const consent = SOH.getConsent();
+    const profile = SOH.getProfile();
+    const type = new URLSearchParams(location.search).get("type");
+    let text = consent.personalization
+      ? "Recommendations are on." + (profile && profile.major ? " Major: " + profile.major + "." : "")
+      : "Recommendations are off. All programs are shown without a profile.";
+    if (type) text += " Filter from home page: " + type + ".";
+    document.getElementById("state").textContent = text;
+  </script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy choices – Student Opportunity Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="Student Opportunity Hub, home">
+        <span class="logo__mark" aria-hidden="true">SOH</span>
+        <span class="logo__text">Student Opportunity Hub</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html#how-it-works">How it works</a>
+        <a href="consent.html" aria-current="page">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container flow">
+    <ol class="progress" aria-label="Setup progress">
+      <li class="is-done">Step 1 of 2: Profile</li>
+      <li aria-current="step">Step 2 of 2: Privacy</li>
+    </ol>
+
+    <div class="flow__head">
+      <h1 class="flow__title">Decide how we use your profile</h1>
+      <p class="flow__lead">
+        Personalized recommendations are optional. You can browse every
+        program without them.
+      </p>
+    </div>
+
+    <div class="flow__layout">
+      <div class="panel">
+        <div class="consent-sections">
+          <section class="consent-block" aria-labelledby="shared-title">
+            <h2 id="shared-title">What you shared</h2>
+            <div id="shared-summary"></div>
+            <a href="onboarding.html">Edit profile</a>
+          </section>
+
+          <section class="consent-block" aria-labelledby="use-title">
+            <h2 id="use-title">What we use it for</h2>
+            <ul>
+              <li>Matching programs to your GPA, English level and major.</li>
+              <li>Showing which requirements you already meet and which you still need.</li>
+              <li>Putting programs from your interests first.</li>
+            </ul>
+          </section>
+
+          <section class="consent-block" aria-labelledby="never-title">
+            <h2 id="never-title">What we never do</h2>
+            <ul class="never">
+              <li>Share it with universities, sponsors or employers.</li>
+              <li>Sell it or use it for advertising.</li>
+              <li>Hide programs from you. You see every program either way.</li>
+            </ul>
+          </section>
+
+          <section class="consent-block" aria-labelledby="kept-title">
+            <h2 id="kept-title">Where it is kept</h2>
+            <p>
+              Only in this browser. It is not sent to a server. Without the
+              second option below, it is cleared when you close this tab.
+            </p>
+          </section>
+        </div>
+
+        <form class="choices" id="consent-form" aria-labelledby="choices-title">
+          <h2 id="choices-title">Your choices</h2>
+
+          <label class="toggle">
+            <span>
+              <span class="toggle__title">Use my profile for recommendations</span>
+              <span class="toggle__desc" id="personalization-desc">
+                We mark programs that fit you and explain why.
+              </span>
+            </span>
+            <span class="toggle__control">
+              <span class="toggle__state" aria-hidden="true">Off</span>
+              <input type="checkbox" role="switch" id="personalization" name="personalization"
+                     aria-describedby="personalization-desc">
+            </span>
+          </label>
+
+          <label class="toggle">
+            <span>
+              <span class="toggle__title">Remember my profile on this device</span>
+              <span class="toggle__desc" id="remember-desc">
+                Keeps it for your next visit. Available when recommendations are on.
+              </span>
+            </span>
+            <span class="toggle__control">
+              <span class="toggle__state" aria-hidden="true">Off</span>
+              <input type="checkbox" role="switch" id="remember" name="remember"
+                     aria-describedby="remember-desc" disabled>
+            </span>
+          </label>
+
+          <p class="status" id="status" role="status" hidden></p>
+
+          <div class="actions">
+            <button class="btn btn--primary" type="submit">Save my choices</button>
+            <button class="btn btn--secondary" type="button" id="decline">Continue without personalization</button>
+          </div>
+
+          <p class="small">
+            You can change this anytime from Privacy in the top menu.
+          </p>
+
+          <p id="delete-wrap" hidden>
+            <button class="btn btn--text" type="button" id="delete">Delete my profile and choices</button>
+          </p>
+        </form>
+      </div>
+
+      <aside class="note" aria-labelledby="note-title">
+        <h2 id="note-title">Both options start off</h2>
+        <p>Nothing is switched on for you. Recommendations only start after you turn them on and save.</p>
+        <p>This is a prototype: there are no accounts and no server.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>Student Opportunity Hub, student prototype.</p>
+      <p>Programs shown are fictional examples, not real offers.</p>
+    </div>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/consent.js"></script>
+</body>
+</html>

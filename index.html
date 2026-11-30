@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Opportunity Hub</title>
+  <meta name="description" content="Scholarships, exchanges, internships and study abroad programs for university students in one place.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="Student Opportunity Hub, home">
+        <span class="logo__mark" aria-hidden="true">SOH</span>
+        <span class="logo__text">Student Opportunity Hub</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#how-it-works">How it works</a>
+        <a href="consent.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container hero" aria-labelledby="hero-title">
+      <h1 class="hero__title" id="hero-title">
+        <span>Student</span>
+        <span>Opportunity</span>
+        <span>Hub</span>
+      </h1>
+      <div class="hero__text">
+        <p class="hero__lead">
+          Scholarships, exchanges, internships and study abroad programs for
+          university students. Requirements, documents and deadlines for each
+          program are collected on one page.
+        </p>
+        <div class="actions">
+          <a class="btn btn--primary" href="onboarding.html">Find opportunities</a>
+        </div>
+        <p class="hero__note">
+          No account needed. The profile is optional, and you decide whether we use it.
+        </p>
+      </div>
+    </section>
+
+    <section class="container section" aria-labelledby="types-title">
+      <h2 class="section__title" id="types-title">Browse by type</h2>
+      <ul class="tickets">
+        <li>
+          <a class="ticket" href="dashboard.html?type=scholarships">
+            <span class="ticket__stub" aria-hidden="true">SCH</span>
+            <span class="ticket__body">
+              <span class="ticket__name">Scholarships</span>
+              <span class="ticket__desc">Funding for tuition, living costs or research.</span>
+              <span class="ticket__link">See scholarships</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="ticket" href="dashboard.html?type=exchange">
+            <span class="ticket__stub" aria-hidden="true">EXC</span>
+            <span class="ticket__body">
+              <span class="ticket__name">Exchange</span>
+              <span class="ticket__desc">A semester or year at a partner university.</span>
+              <span class="ticket__link">See exchange programs</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="ticket" href="dashboard.html?type=internships">
+            <span class="ticket__stub" aria-hidden="true">INT</span>
+            <span class="ticket__body">
+              <span class="ticket__name">Internships</span>
+              <span class="ticket__desc">Work experience at companies and labs.</span>
+              <span class="ticket__link">See internships</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="ticket" href="dashboard.html?type=study-abroad">
+            <span class="ticket__stub" aria-hidden="true">ABR</span>
+            <span class="ticket__body">
+              <span class="ticket__name">Study abroad</span>
+              <span class="ticket__desc">Full degree, summer school and master's programs.</span>
+              <span class="ticket__link">See study abroad programs</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="container section" id="how-it-works" aria-labelledby="how-title">
+      <h2 class="section__title" id="how-title">How it works</h2>
+      <ol class="steps">
+        <li>
+          <h3>Tell us about your studies</h3>
+          <p>University, major, GPA, English level and interests. Every field can be skipped.</p>
+        </li>
+        <li>
+          <h3>Choose what we can use</h3>
+          <p>You see exactly what is collected and turn personalization on or off.</p>
+        </li>
+        <li>
+          <h3>See programs that fit</h3>
+          <p>Browse all programs, or get recommendations with the requirements you already meet.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>Student Opportunity Hub, student prototype.</p>
+      <p>Programs shown are fictional examples, not real offers.</p>
+    </div>
+  </footer>
+</body>
+</html>
